@@ -1,0 +1,1266 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR-One Pro — Platform HRIS, Absensi &amp; Payroll Modern</title>
+  <meta name="description" content="Landing page HR-One Pro: 6 modul HRIS terpadu dengan 25 tabel relasional, siap GitHub Pages & Google Apps Script." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              500: '#6366F1',
+              600: '#4F46E5',
+              700: '#4338CA',
+              900: '#1E293B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom CSS untuk animasi halus, glassmorphism, dan akordeon -->
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .grid-bg {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .fade-panel {
+      animation: fadeSlide 0.28s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-icon {
+      transition: transform 0.25s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .shadow-soft {
+      box-shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-700 overflow-x-hidden">
+
+  <!-- Toast Notification (pengganti alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden max-w-sm rounded-2xl border border-slate-200 bg-slate-900 px-4 py-3 text-sm text-white shadow-xl transition-all">
+    <div class="flex items-start gap-3">
+      <span id="toast-dot" class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400"></span>
+      <div>
+        <p id="toast-title" class="font-semibold leading-snug">Status</p>
+        <p id="toast-msg" class="mt-0.5 text-xs text-slate-300 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. Navbar Sticky (Glassmorphism) -->
+  <header class="glass-nav sticky top-0 z-50 border-b border-slate-200/70">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 focus:outline-none">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm">
+          <!-- Logo SVG Geometris -->
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" class="stroke-indigo-400"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <path d="M14 17.5h7M17.5 14v7" stroke-linecap="round" class="stroke-emerald-400"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-base font-extrabold tracking-tight text-slate-900 leading-none">HR-One <span class="text-indigo-600">Pro</span></span>
+          <span class="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Enterprise HRIS</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
+        <a href="#fitur" class="transition hover:text-slate-900">Fitur</a>
+        <a href="#modul" class="transition hover:text-slate-900">Modul</a>
+        <a href="#arsitektur" class="transition hover:text-slate-900">Arsitektur</a>
+        <a href="#simulasi" class="transition hover:text-slate-900">Simulasi</a>
+        <a href="#faq" class="transition hover:text-slate-900">FAQ</a>
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="hidden items-center gap-2.5 md:flex">
+        <button id="btn-open-api" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50">
+          <span id="nav-status-dot" class="h-2 w-2 rounded-full bg-amber-400"></span>
+          Koneksi API
+        </button>
+        <button id="btn-open-login" type="button" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-900 transition hover:bg-slate-50">
+          Masuk
+        </button>
+        <a href="#simulasi" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+          Coba Demo
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button id="btn-mobile-menu" type="button" aria-label="Buka menu navigasi" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white p-2 text-slate-700 md:hidden">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden border-t border-slate-200/80 bg-white px-4 pb-4 pt-2 md:hidden">
+      <nav class="flex flex-col space-y-1 text-sm font-medium text-slate-700">
+        <a href="#fitur" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-slate-50">Fitur</a>
+        <a href="#modul" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-slate-50">Modul</a>
+        <a href="#arsitektur" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-slate-50">Arsitektur</a>
+        <a href="#simulasi" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-slate-50">Simulasi</a>
+        <a href="#faq" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-slate-50">FAQ</a>
+      </nav>
+      <div class="mt-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
+        <button id="btn-mobile-api" type="button" class="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700">
+          Koneksi API
+        </button>
+        <button id="btn-mobile-login" type="button" class="rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white">
+          Masuk
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section id="fitur" class="grid-bg relative overflow-hidden border-b border-slate-200/70 bg-gradient-to-b from-slate-50 via-white to-white pb-16 pt-12 sm:pb-24 sm:pt-16">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <!-- Hero Left Copy -->
+        <div class="lg:col-span-6">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-indigo-200/70 bg-indigo-50/80 px-3.5 py-1.5 text-xs font-semibold text-indigo-700">
+            <span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>
+            6 Modul Terpadu &bull; 25 Tabel Relasional &bull; Siap Google Apps Script
+          </div>
+
+          <h1 class="mt-6 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.12]">
+            Kelola SDM, Absensi &amp; Payroll Lebih Rapi dalam <span class="text-indigo-600">Satu Platform.</span>
+          </h1>
+
+          <p class="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
+            Dirancang untuk perusahaan multi-PT sesuai regulasi ketenagakerjaan Indonesia (PKWT/PKWTT/SPHL, BPJS, PPh 21). Dilengkapi geofencing GPS, manajemen shift malam, dan fondasi database <strong>audit-ready</strong> di atas Google Sheets &amp; Apps Script.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <button id="btn-hero-login" type="button" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800">
+              Masuk ke Aplikasi
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+            <a href="#modul" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50">
+              Jelajahi Modul
+            </a>
+          </div>
+
+          <p class="mt-5 flex items-center gap-2 text-xs text-slate-500">
+            <svg class="h-4 w-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            Data demo fiktif: <span class="font-semibold text-slate-700">PT Nusantara Jaya Makmur</span> — bebas kredensial rahasia.
+          </p>
+        </div>
+
+        <!-- Hero Right Interactive Mockup Dashboard -->
+        <div class="lg:col-span-6">
+          <div class="shadow-soft rounded-2xl border border-slate-200 bg-white p-2 sm:p-3">
+            <!-- Mockup Window Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50 px-3.5 py-2.5">
+              <div class="flex items-center gap-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-2 text-xs font-semibold text-slate-700">PT Nusantara Jaya Makmur</span>
+              </div>
+              <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700 border border-emerald-200/70">
+                HRIS_Database_AppScript
+              </span>
+            </div>
+
+            <!-- Mockup Tabs -->
+            <div class="mt-3 flex gap-1.5 rounded-xl bg-slate-100/80 p-1">
+              <button type="button" data-mockup-tab="summary" class="mockup-tab flex-1 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-slate-900 shadow-sm transition">
+                Ringkasan
+              </button>
+              <button type="button" data-mockup-tab="gps" class="mockup-tab flex-1 rounded-lg px-3 py-2 text-xs font-semibold text-slate-500 transition hover:text-slate-900">
+                Absensi GPS
+              </button>
+              <button type="button" data-mockup-tab="payroll" class="mockup-tab flex-1 rounded-lg px-3 py-2 text-xs font-semibold text-slate-500 transition hover:text-slate-900">
+                Status Payroll
+              </button>
+            </div>
+
+            <!-- Tab Content: Ringkasan -->
+            <div id="mockup-summary" class="mockup-panel fade-panel p-3 sm:p-4">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5">
+                  <p class="text-[11px] font-medium text-slate-500">Karyawan Aktif</p>
+                  <p class="mt-1 text-2xl font-extrabold text-slate-900">128</p>
+                  <p class="mt-1 text-[11px] font-semibold text-emerald-600">+4 bulan ini</p>
+                </div>
+                <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5">
+                  <p class="text-[11px] font-medium text-slate-500">Hadir Hari Ini</p>
+                  <p class="mt-1 text-2xl font-extrabold text-slate-900">96%</p>
+                  <p class="mt-1 text-[11px] font-medium text-slate-500">123 dari 128</p>
+                </div>
+                <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5">
+                  <p class="text-[11px] font-medium text-slate-500">Cuti Pending</p>
+                  <p class="mt-1 text-2xl font-extrabold text-amber-600">3</p>
+                  <p class="mt-1 text-[11px] font-medium text-slate-500">Menunggu approval</p>
+                </div>
+                <div class="rounded-2xl border border-emerald-200/70 bg-emerald-50/60 p-3.5">
+                  <p class="text-[11px] font-medium text-emerald-800">Payroll Des 2026</p>
+                  <div class="mt-1.5 flex items-center gap-1.5">
+                    <span class="rounded-md bg-emerald-600 px-2 py-0.5 text-[11px] font-bold text-white">PAID</span>
+                    <span class="text-[11px] font-semibold text-emerald-700">Immutable</span>
+                  </div>
+                  <p class="mt-1.5 text-[11px] font-mono text-emerald-800">PRUN-2026-12</p>
+                </div>
+              </div>
+
+              <!-- Mini Bar Chart Kehadiran -->
+              <div class="mt-4 rounded-2xl border border-slate-100 bg-white p-3.5">
+                <div class="flex items-center justify-between">
+                  <p class="text-xs font-semibold text-slate-800">Tren Kehadiran Mingguan</p>
+                  <span class="text-[11px] font-medium text-slate-400">Sen – Jum</span>
+                </div>
+                <div class="mt-3 flex h-24 items-end justify-between gap-2.5 px-1">
+                  <div class="flex flex-1 flex-col items-center gap-1.5">
+                    <div class="w-full rounded-t-lg bg-indigo-500/85" style="height: 82%;"></div>
+                    <span class="text-[10px] font-medium text-slate-500">Sen</span>
+                  </div>
+                  <div class="flex flex-1 flex-col items-center gap-1.5">
+                    <div class="w-full rounded-t-lg bg-indigo-600" style="height: 94%;"></div>
+                    <span class="text-[10px] font-medium text-slate-500">Sel</span>
+                  </div>
+                  <div class="flex flex-1 flex-col items-center gap-1.5">
+                    <div class="w-full rounded-t-lg bg-indigo-500/90" style="height: 88%;"></div>
+                    <span class="text-[10px] font-medium text-slate-500">Rab</span>
+                  </div>
+                  <div class="flex flex-1 flex-col items-center gap-1.5">
+                    <div class="w-full rounded-t-lg bg-emerald-500" style="height: 96%;"></div>
+                    <span class="text-[10px] font-medium text-slate-500">Kam</span>
+                  </div>
+                  <div class="flex flex-1 flex-col items-center gap-1.5">
+                    <div class="w-full rounded-t-lg bg-indigo-400" style="height: 76%;"></div>
+                    <span class="text-[10px] font-medium text-slate-500">Jum</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Content: Absensi GPS -->
+            <div id="mockup-gps" class="mockup-panel fade-panel hidden p-3 sm:p-4">
+              <div class="mb-3 flex items-center justify-between">
+                <p class="text-xs font-semibold text-slate-800">Log Kehadiran Geofence Hari Ini</p>
+                <span class="font-mono text-[10px] text-slate-500">attendances</span>
+              </div>
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5">
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">Budi Santoso</p>
+                    <p class="text-xs text-slate-500">Kantor Pusat Jakarta &bull; 08:52 WIB</p>
+                  </div>
+                  <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-700">PRESENT</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5">
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">Siti Rahmawati</p>
+                    <p class="text-xs text-slate-500">Cabang Tangerang &bull; 09:14 WIB</p>
+                  </div>
+                  <span class="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-700">LATE</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5">
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">Andi Pratama</p>
+                    <p class="text-xs text-slate-500">Cuti Tahunan Terverifikasi</p>
+                  </div>
+                  <span class="rounded-full bg-indigo-100 px-2.5 py-1 text-[11px] font-bold text-indigo-700">LEAVE</span>
+                </div>
+              </div>
+              <p class="mt-3 text-[11px] text-slate-400">
+                * Koordinat GPS &amp; timestamp ISO-8601 UTC diverifikasi otomatis terhadap radius cabang.
+              </p>
+            </div>
+
+            <!-- Tab Content: Status Payroll -->
+            <div id="mockup-payroll" class="mockup-panel fade-panel hidden p-3 sm:p-4">
+              <div class="rounded-2xl border border-slate-200 bg-slate-900 p-4 text-white">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Run ID Periode</p>
+                    <p class="mt-0.5 font-mono text-base font-bold">PRUN-2026-12</p>
+                  </div>
+                  <span class="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300 border border-emerald-400/30">
+                    PAID / Immutable
+                  </span>
+                </div>
+                <div class="mt-4 grid grid-cols-1 gap-3 border-t border-slate-700/80 pt-4 sm:grid-cols-2">
+                  <div>
+                    <p class="text-[11px] text-slate-400">Total Gross</p>
+                    <p class="mt-0.5 text-lg font-extrabold text-white">Rp19.600.000</p>
+                  </div>
+                  <div>
+                    <p class="text-[11px] text-slate-400">Total Net Pay</p>
+                    <p class="mt-0.5 text-lg font-extrabold text-emerald-400">Rp18.264.250</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-3 rounded-xl border border-slate-100 bg-slate-50 p-3 text-xs text-slate-600">
+                Data snapshot dikunci di <code class="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] text-slate-800 border border-slate-200">payroll_item_details</code> sehingga perubahan master gaji tidak merusak histori slip.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Strip Keunggulan / Statistik Ringkas -->
+    <section class="border-b border-slate-200/70 bg-white">
+      <div class="mx-auto grid max-w-7xl grid-cols-2 divide-y divide-slate-100 px-4 sm:px-6 lg:grid-cols-4 lg:divide-x lg:divide-y-0 lg:px-8">
+        <div class="py-7 text-center lg:px-6">
+          <p class="text-2xl font-extrabold text-slate-900">6 Modul</p>
+          <p class="mt-1 text-xs font-medium text-slate-500">Arsitektur HRIS Inti Terpadu</p>
+        </div>
+        <div class="py-7 text-center lg:px-6">
+          <p class="text-2xl font-extrabold text-indigo-600">25 Tabel</p>
+          <p class="mt-1 text-xs font-medium text-slate-500">Relasional + <span class="font-mono">_schema_guide</span></p>
+        </div>
+        <div class="py-7 text-center lg:px-6">
+          <p class="text-2xl font-extrabold text-slate-900">Multi-PT</p>
+          <p class="mt-1 text-xs font-medium text-slate-500">Dukung Zona WIB / WITA / WIT</p>
+        </div>
+        <div class="py-7 text-center lg:px-6">
+          <p class="text-2xl font-extrabold text-emerald-600">Audit-Ready</p>
+          <p class="mt-1 text-xs font-medium text-slate-500">Immutable Payroll &amp; Log JSON</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Seksi 6 Modul Utama HRIS -->
+    <section id="modul" class="bg-slate-50/70 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">Skema HRIS_Database_AppScript</p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">6 Modul Utama untuk Siklus HR Lengkap</h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Setiap modul memetakan langsung ke nama tab eksak pada database Google Sheets Anda. Klik modul untuk melihat ringkasan relasi tabelnya.
+          </p>
+        </div>
+
+        <div id="modules-grid" class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Dirender dinamis via JS agar rapi & mendukung modal detail -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Seksi Simulasi Interaktif -->
+    <section id="simulasi" class="border-t border-slate-200/70 bg-white py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">Simulasi Interaktif</p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Uji Matriks Akses &amp; Pratinjau Slip Gaji</h2>
+          <p class="mt-3 text-sm text-slate-600 sm:text-base">
+            Coba pergantian hak akses RBAC secara real-time dan tinjau snapshot slip gaji periode <strong>PRUN-2026-12</strong>.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <!-- Panel A: Simulasi RBAC -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 sm:p-6 lg:col-span-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">A. Simulasi RBAC</h3>
+                <p class="text-xs text-slate-500">Izin <span class="font-mono">can_read</span>, <span class="font-mono">can_write</span>, <span class="font-mono">can_approve</span> per peran</p>
+              </div>
+              <span class="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 border border-slate-200">permissions</span>
+            </div>
+
+            <!-- Role Switch Buttons -->
+            <div class="mt-5 grid grid-cols-3 gap-2 rounded-xl bg-slate-200/70 p-1">
+              <button type="button" data-role="SUPER_ADMIN" class="role-btn rounded-lg bg-slate-900 px-2.5 py-2 text-[11px] font-bold text-white transition sm:text-xs">
+                SUPER_ADMIN
+              </button>
+              <button type="button" data-role="HR_ADMIN" class="role-btn rounded-lg px-2.5 py-2 text-[11px] font-bold text-slate-600 transition hover:text-slate-900 sm:text-xs">
+                HR_ADMIN
+              </button>
+              <button type="button" data-role="EMPLOYEE" class="role-btn rounded-lg px-2.5 py-2 text-[11px] font-bold text-slate-600 transition hover:text-slate-900 sm:text-xs">
+                EMPLOYEE
+              </button>
+            </div>
+
+            <!-- Tabel RBAC -->
+            <div class="mt-5 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+              <table class="w-full text-left text-xs">
+                <thead class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  <tr>
+                    <th class="px-4 py-3">Modul</th>
+                    <th class="px-3 py-3 text-center">Read</th>
+                    <th class="px-3 py-3 text-center">Write</th>
+                    <th class="px-3 py-3 text-center">Approve</th>
+                  </tr>
+                </thead>
+                <tbody id="rbac-tbody" class="divide-y divide-slate-100">
+                  <!-- Diisi dinamis oleh JS -->
+                </tbody>
+              </table>
+            </div>
+            <p id="rbac-note" class="mt-3 text-xs leading-relaxed text-slate-500"></p>
+          </div>
+
+          <!-- Panel B: Pratinjau Slip Gaji Snapshot -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6 lg:col-span-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">B. Pratinjau Slip Gaji Snapshot</h3>
+                <p class="text-xs text-slate-500">Periode <span class="font-mono font-semibold text-slate-700">PRUN-2026-12</span> &bull; Status <span class="font-semibold text-emerald-600">PAID (Immutable)</span></p>
+              </div>
+              <select id="payslip-select" aria-label="Pilih karyawan contoh" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none">
+                <option value="PITM-001">Budi Santoso — PITM-001</option>
+                <option value="PITM-002">Siti Rahmawati — PITM-002</option>
+              </select>
+            </div>
+
+            <div id="payslip-card" class="mt-5 fade-panel">
+              <!-- Diisi dinamis oleh JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Seksi Arsitektur Teknis -->
+    <section id="arsitektur" class="border-t border-slate-200/70 bg-slate-50 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">Arsitektur 3 Lapis</p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Hemat Biaya, Terpisah Rapi &amp; Siap Audit</h2>
+          <p class="mt-3 text-sm text-slate-600 sm:text-base">
+            Frontend statis di GitHub Pages berkomunikasi langsung dengan Web App Google Apps Script tanpa server tambahan.
+          </p>
+        </div>
+
+        <!-- 3-Layer Diagram -->
+        <div class="mt-12 grid grid-cols-1 items-center gap-4 lg:grid-cols-11">
+          <!-- Layer 1 -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-3">
+            <span class="inline-flex rounded-lg bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700">Lapis 1 &bull; Frontend Statis</span>
+            <h3 class="mt-3 text-base font-bold text-slate-900">GitHub Pages</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+              Single-file <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-[11px]">index.html</code> (HTML/CSS/JS) dengan URL gratis <span class="font-mono text-[11px]">*.github.io</span> atau custom domain HTTPS.
+            </p>
+          </div>
+
+          <!-- Arrow 1 -->
+          <div class="flex justify-center text-slate-400 lg:col-span-1">
+            <svg class="h-6 w-6 rotate-90 lg:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+
+          <!-- Layer 2 -->
+          <div class="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-6 shadow-sm lg:col-span-3">
+            <span class="inline-flex rounded-lg bg-indigo-600 px-2.5 py-1 text-[11px] font-bold text-white">Lapis 2 &bull; Backend API</span>
+            <h3 class="mt-3 text-base font-bold text-slate-900">Google Apps Script</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+              Endpoint <span class="font-mono text-[11px]">doGet / doPost</span> dengan <span class="font-mono text-[11px]">LockService</span>, <span class="font-mono text-[11px]">Utilities.getUuid()</span>, dan validasi RBAC.
+            </p>
+          </div>
+
+          <!-- Arrow 2 -->
+          <div class="flex justify-center text-slate-400 lg:col-span-1">
+            <svg class="h-6 w-6 rotate-90 lg:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+
+          <!-- Layer 3 -->
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-6 shadow-sm lg:col-span-3">
+            <span class="inline-flex rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white">Lapis 3 &bull; Database</span>
+            <h3 class="mt-3 text-base font-bold text-slate-900">Google Sheets</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+              <span class="font-mono text-[11px] font-semibold">HRIS_Database_AppScript</span> dengan 25 tabel relasional + <span class="font-mono text-[11px]">_schema_guide</span> &amp; <span class="font-mono text-[11px]">audit_logs</span> append-only.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Poin Praktik Keamanan -->
+        <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </span>
+              <h4 class="text-sm font-bold text-slate-900">Effective Dating &amp; Immutable Payroll</h4>
+            </div>
+            <p class="mt-2.5 text-xs leading-relaxed text-slate-600">
+              Riwayat mutasi/gaji tidak menimpa data lama, dan slip gaji yang sudah <span class="font-semibold text-emerald-700">PAID</span> dikunci agar histori selalu akurat saat audit.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M8 9l3 3-3 3M13 15h3" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                </svg>
+              </span>
+              <h4 class="text-sm font-bold text-slate-900">Request CORS-Safe</h4>
+            </div>
+            <p class="mt-2.5 text-xs leading-relaxed text-slate-600">
+              Menggunakan header <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-[10px]">Content-Type: text/plain;charset=utf-8</code> agar permintaan <span class="font-mono text-[10px]">POST</span> tidak terblokir CORS preflight Apps Script.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0110 0v4"></path>
+                </svg>
+              </span>
+              <h4 class="text-sm font-bold text-slate-900">Zero Secret di Repo Public</h4>
+            </div>
+            <p class="mt-2.5 text-xs leading-relaxed text-slate-600">
+              Tidak ada data pribadi nyata, password, maupun ID sensitif yang ditulis di repository. URL uji disimpan lokal di <span class="font-mono text-[10px]">localStorage</span> browser.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Seksi FAQ (Akordeon Interaktif) -->
+    <section id="faq" class="border-t border-slate-200/70 bg-white py-20 sm:py-24">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">FAQ</p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Pertanyaan Umum</h2>
+        </div>
+
+        <div id="faq-list" class="mt-10 space-y-3">
+          <!-- Item FAQ diisi via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Banner CTA Penutup -->
+    <section class="bg-white pb-16 pt-4">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-slate-900 px-6 py-12 text-center shadow-xl sm:px-12 sm:py-16">
+          <span class="inline-flex rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-semibold text-indigo-300 border border-indigo-400/20">
+            Siap Upload ke Root GitHub Pages
+          </span>
+          <h2 class="mx-auto mt-4 max-w-2xl text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Rapikan Operasional HR &amp; Payroll Anda Mulai Hari Ini.
+          </h2>
+          <p class="mx-auto mt-3 max-w-xl text-sm text-slate-300 sm:text-base">
+            Hubungkan file <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-indigo-200">index.html</code> ini ke URL Web App Google Apps Script Anda untuk mulai menguji alur data nyata.
+          </p>
+          <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <button id="btn-cta-api" type="button" class="rounded-2xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-indigo-500">
+              Buka Pengaturan Koneksi
+            </button>
+            <button id="btn-cta-login" type="button" class="rounded-2xl border border-slate-700 bg-slate-800 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-slate-700">
+              Masuk ke Aplikasi
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-slate-50">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2">
+        <span class="text-sm font-extrabold text-slate-900">HR-One <span class="text-indigo-600">Pro</span></span>
+        <span class="text-slate-300">|</span>
+        <span class="text-xs text-slate-500">&copy; 2026 HR-One Pro</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-slate-600">
+        <a href="#fitur" class="hover:text-slate-900">Fitur</a>
+        <a href="#modul" class="hover:text-slate-900">Modul</a>
+        <a href="#arsitektur" class="hover:text-slate-900">Arsitektur</a>
+        <a href="#simulasi" class="hover:text-slate-900">Simulasi</a>
+        <a href="#faq" class="hover:text-slate-900">FAQ</a>
+      </div>
+      <div class="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-semibold text-slate-600">
+        GitHub Pages &bull; Apps Script &bull; Google Sheets
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Detail Modul -->
+  <div id="modal-module" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+    <div class="fade-panel w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p id="mod-modal-num" class="text-xs font-bold uppercase tracking-wider text-indigo-600"></p>
+          <h3 id="mod-modal-title" class="mt-1 text-lg font-extrabold text-slate-900"></h3>
+        </div>
+        <button type="button" data-close-modal="modal-module" class="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Tutup">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+      <p id="mod-modal-desc" class="mt-3 text-sm leading-relaxed text-slate-600"></p>
+      <div class="mt-4">
+        <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Tabel Terkait (HRIS_Database_AppScript)</p>
+        <div id="mod-modal-tables" class="mt-2 flex flex-wrap gap-1.5"></div>
+      </div>
+      <div class="mt-5 rounded-xl bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-600 border border-slate-100" id="mod-modal-detail"></div>
+      <div class="mt-6 flex justify-end">
+        <button type="button" data-close-modal="modal-module" class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Koneksi API Apps Script -->
+  <div id="modal-api" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+    <div class="fade-panel w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Pengaturan Koneksi API</h3>
+          <p class="mt-0.5 text-xs text-slate-500">Simpan URL Web App Google Apps Script di browser Anda (localStorage).</p>
+        </div>
+        <button type="button" data-close-modal="modal-api" class="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Tutup">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+
+      <div id="api-status-box" class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-800">
+        Status saat ini: <strong>Mode Demo</strong> (belum terhubung ke URL Apps Script).
+      </div>
+
+      <form id="form-api" class="mt-4 space-y-3">
+        <div>
+          <label for="input-api-url" class="block text-xs font-semibold text-slate-700">URL Web App Apps Script (berakhiran <span class="font-mono">/exec</span>)</label>
+          <input id="input-api-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none" />
+          <p class="mt-1.5 text-[11px] text-slate-400">Hanya disimpan lokal di browser Anda untuk pengujian. Jangan taruh secret key di sini.</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button id="btn-reset-api" type="button" class="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+            Reset ke Demo
+          </button>
+          <div class="flex gap-2">
+            <button id="btn-test-api" type="button" class="rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100">
+              Uji Ping
+            </button>
+            <button type="submit" class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800">
+              Simpan URL
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Masuk (Login) -->
+  <div id="modal-login" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+    <div class="fade-panel w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Masuk ke HR-One Pro</h3>
+          <p class="mt-0.5 text-xs text-slate-500">Gunakan akun demo atau hubungkan ke backend Apps Script Anda.</p>
+        </div>
+        <button type="button" data-close-modal="modal-login" class="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Tutup">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+
+      <div id="login-mode-badge" class="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800">
+        <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+        Mode Demo Aktif
+      </div>
+
+      <form id="form-login" class="mt-4 space-y-3.5">
+        <div>
+          <label for="login-email" class="block text-xs font-semibold text-slate-700">Email Perusahaan</label>
+          <input id="login-email" type="email" required value="hr.demo@nusantarajaya.co.id" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none" />
+        </div>
+        <div>
+          <label for="login-password" class="block text-xs font-semibold text-slate-700">Kata Sandi</label>
+          <input id="login-password" type="password" required value="demo1234" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none" />
+        </div>
+        <button type="submit" class="mt-2 w-full rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700">
+          Masuk Sekarang
+        </button>
+      </form>
+      <p class="mt-3 text-center text-[11px] text-slate-400">
+        Pada mode demo, proses masuk disimulasikan secara lokal di browser.
+      </p>
+    </div>
+  </div>
+
+  <!-- JavaScript Terstruktur -->
+  <script>
+    /**
+     * 1. KONFIGURASI UTAMA & HELPER API (CORS-SAFE UNTUK APPS SCRIPT)
+     */
+    const STORAGE_KEY_URL = 'hr_one_pro_apps_script_url';
+    const savedUrl = localStorage.getItem(STORAGE_KEY_URL) || '';
+
+    const APP_CONFIG = {
+      APPS_SCRIPT_URL: savedUrl,
+      DEMO_MODE: !savedUrl
+    };
+
+    /**
+     * Helper fetch POST ke Google Apps Script menggunakan Content-Type: text/plain;charset=utf-8
+     * agar tidak memicu error CORS OPTIONS preflight.
+     */
+    async function apiRequest(action, payload = {}) {
+      if (APP_CONFIG.DEMO_MODE || !APP_CONFIG.APPS_SCRIPT_URL) {
+        return {
+          ok: true,
+          demo: true,
+          action,
+          message: 'Respons simulasi Mode Demo (belum terhubung ke Web App Apps Script).'
+        };
+      }
+
+      const response = await fetch(APP_CONFIG.APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify({ action, payload, timestamp: new Date().toISOString() })
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: Gagal menghubungi Apps Script.`);
+      }
+      return await response.json();
+    }
+
+    /**
+     * Utility: Format Rupiah & Toast Notification
+     */
+    function formatRupiah(num) {
+      return 'Rp' + Number(num).toLocaleString('id-ID');
+    }
+
+    let toastTimer = null;
+    function showToast(title, msg, tone = 'success') {
+      const toast = document.getElementById('toast');
+      const dot = document.getElementById('toast-dot');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      dot.className = 'mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ' + (
+        tone === 'warning' ? 'bg-amber-400' : tone === 'error' ? 'bg-rose-400' : 'bg-emerald-400'
+      );
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 4200);
+    }
+
+    /**
+     * 2. DATA STATIS DEMO (6 MODUL, RBAC, SLIP GAJI, FAQ)
+     */
+    const MODULES_DATA = [
+      {
+        num: 'Modul 01',
+        title: 'Core Master & Struktur Organisasi',
+        tables: ['companies', 'branches', 'departments', 'positions'],
+        desc: 'Multi-PT, koordinat geofence GPS cabang, hierarki divisi parent_id, dan jenjang jabatan.',
+        detail: 'Menjadi fondasi referensi seluruh entitas perusahaan. Mendukung grup usaha (multi-PT) dengan zona waktu berbeda serta titik radius GPS cabang untuk validasi absensi.'
+      },
+      {
+        num: 'Modul 02',
+        title: 'Core HR & Kepegawaian',
+        tables: ['employees', 'employee_contracts', 'employee_job_histories', 'employee_documents'],
+        desc: 'Kontrak PKWT/PKWTT/SPHL/Magang, effective dating riwayat mutasi/promosi, dan arsip dokumen digital.',
+        detail: 'Data identitas dipisahkan dari riwayat jabatan dan kontrak. Dengan effective_date dan end_date, histori payroll masa lalu tidak pernah berubah saat terjadi promosi atau mutasi.'
+      },
+      {
+        num: 'Modul 03',
+        title: 'Kehadiran, Shift & Lembur',
+        tables: ['shifts', 'employee_schedules', 'attendances', 'overtimes'],
+        desc: 'Shift malam (is_overnight), timestamp ISO-8601 UTC, validasi lokasi GPS, dan alur persetujuan lembur.',
+        detail: 'Tabel attendances dipisah dari overtimes agar lembur memiliki alur persetujuan atasan dan pengali tarif tersendiri tanpa mengganggu catatan absen masuk/pulang.'
+      },
+      {
+        num: 'Modul 04',
+        title: 'Manajemen Cuti & Izin',
+        tables: ['leave_types', 'leave_balances', 'leave_requests'],
+        desc: 'Perhitungan kuota sisa otomatis, syarat lampiran surat dokter, dan pemotongan saldo atomik.',
+        detail: 'Saat pengajuan cuti disetujui (APPROVED), LockService pada Apps Script memastikan pemotongan saldo leave_balances dan pencatatan status LEAVE di attendances berlangsung sinkron.'
+      },
+      {
+        num: 'Modul 05',
+        title: 'Payroll & Kompensasi',
+        tables: ['salary_components', 'employee_salaries', 'payroll_runs', 'payroll_items', 'payroll_item_details'],
+        desc: 'Pola Header -> Item -> Detail Snapshot, PPh 21 & BPJS, histori slip gaji terkunci (immutable) saat PAID.',
+        detail: 'Setiap komponen pendapatan dan potongan disalin namanya dan nominalnya ke payroll_item_details saat run dikunci, menjaga keutuhan arsip slip gaji sepanjang waktu.'
+      },
+      {
+        num: 'Modul 06',
+        title: 'Kedisiplinan, Akses & Audit',
+        tables: ['disciplinary_actions', 'roles', 'users', 'permissions', 'audit_logs'],
+        desc: 'Sanksi Teguran/SP1-SP3/Skorsing, RBAC granular, dan log audit JSON append-only.',
+        detail: 'Memisahkan akun login (users) dari data pegawai (employees) agar konsultan atau admin eksternal dapat diatur hak aksesnya tanpa risiko melihat data sensitif.'
+      }
+    ];
+
+    const RBAC_MATRIX = {
+      SUPER_ADMIN: {
+        note: 'Akses penuh ke seluruh modul termasuk persetujuan akhir dan penguncian Payroll.',
+        rows: [
+          { mod: 'core_hr', read: true, write: true, approve: true },
+          { mod: 'attendance', read: true, write: true, approve: true },
+          { mod: 'leave', read: true, write: true, approve: true },
+          { mod: 'payroll', read: true, write: true, approve: true }
+        ]
+      },
+      HR_ADMIN: {
+        note: 'Dapat mengelola operasional HR, absensi, cuti, dan menyusun draft payroll, namun tidak berwenang melakukan approve akhir payroll.',
+        rows: [
+          { mod: 'core_hr', read: true, write: true, approve: true },
+          { mod: 'attendance', read: true, write: true, approve: true },
+          { mod: 'leave', read: true, write: true, approve: true },
+          { mod: 'payroll', read: true, write: true, approve: false }
+        ]
+      },
+      EMPLOYEE: {
+        note: 'Hanya dapat melihat direktori inti, mencatat absensi/cuti pribadi, dan tidak memiliki akses admin pada modul payroll (hanya slip pribadi).',
+        rows: [
+          { mod: 'core_hr', read: true, write: false, approve: false },
+          { mod: 'attendance', read: true, write: true, approve: false },
+          { mod: 'leave', read: true, write: true, approve: false },
+          { mod: 'payroll', read: false, write: false, approve: false }
+        ]
+      }
+    };
+
+    const PAYSLIPS_DATA = {
+      'PITM-001': {
+        name: 'Budi Santoso',
+        code: 'PITM-001',
+        role: 'Kantor Pusat Jakarta',
+        earnings: [
+          { label: 'Gaji Pokok', amount: 10000000 },
+          { label: 'Tunjangan Jabatan', amount: 2500000 },
+          { label: 'Tunjangan Makan & Transport', amount: 1000000 }
+        ],
+        gross: 13500000,
+        deductions: [
+          { label: 'BPJS TK Karyawan', amount: 350000 },
+          { label: 'BPJS Kes Karyawan', amount: 120000 },
+          { label: 'PPh 21', amount: 600000 }
+        ],
+        totalDeduction: 1070000,
+        netPay: 12430000
+      },
+      'PITM-002': {
+        name: 'Siti Rahmawati',
+        code: 'PITM-002',
+        role: 'Cabang Tangerang',
+        earnings: [
+          { label: 'Gaji Pokok', amount: 5500000 },
+          { label: 'Tunjangan Makan & Transport', amount: 600000 }
+        ],
+        gross: 6100000,
+        deductions: [
+          { label: 'BPJS TK Karyawan', amount: 165000 },
+          { label: 'BPJS Kes Karyawan', amount: 55000 },
+          { label: 'PPh 21', amount: 45750 }
+        ],
+        totalDeduction: 265750,
+        netPay: 5834250
+      }
+    };
+
+    const FAQ_DATA = [
+      {
+        q: 'Apakah arsitektur GitHub Pages + Apps Script ini gratis?',
+        a: 'Ya. GitHub Pages gratis untuk repository public dan Google Apps Script + Google Sheets juga menyediakan kuota gratis yang sangat memadai untuk skala UMKM hingga perusahaan menengah.'
+      },
+      {
+        q: 'Bagaimana cara menghubungkan halaman utama ini ke Web App Apps Script saya?',
+        a: 'Deploy proyek Apps Script Anda sebagai Web App (Execute as: Me, Who has access: Anyone), salin URL berakhiran /exec, lalu klik tombol "Koneksi API" di navbar untuk memasukkan dan menyimpan URL tersebut.'
+      },
+      {
+        q: 'Apakah aman memakai repository GitHub Public untuk aplikasi HRIS?',
+        a: 'Aman selama Anda tidak pernah menuliskan data karyawan asli, password, maupun kunci rahasia di kode frontend. Semua data dan validasi hak akses tetap berada di Google Sheets dan Apps Script.'
+      },
+      {
+        q: 'Apakah mendukung banyak perusahaan (Multi-PT), shift malam, dan multi-cabang?',
+        a: 'Ya. Tabel companies, branches (koordinat geofence GPS), dan shifts (flag is_overnight) sudah dirancang sejak awal untuk kebutuhan multi-PT, cabang lintas WIB/WITA/WIT, serta jadwal shift malam.'
+      },
+      {
+        q: 'Apakah tampilan bisa dikembangkan lagi ke React atau custom domain sendiri?',
+        a: 'Tentu. Anda bisa menyambungkan custom domain sendiri lewat menu Settings → Pages di GitHub, dan arsitektur API JSON ini juga mudah dikonsumsi ulang jika nanti frontend bermigrasi ke React/Vite.'
+      }
+    ];
+
+    /**
+     * 3. FUNGSI RENDER & INTERAKSI UI
+     */
+    function updateConnectionIndicators() {
+      const navDot = document.getElementById('nav-status-dot');
+      const statusBox = document.getElementById('api-status-box');
+      const loginBadge = document.getElementById('login-mode-badge');
+
+      if (APP_CONFIG.DEMO_MODE) {
+        navDot.className = 'h-2 w-2 rounded-full bg-amber-400';
+        statusBox.className = 'mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-800';
+        statusBox.innerHTML = 'Status saat ini: <strong>Mode Demo</strong> (belum terhubung ke URL Apps Script).';
+        loginBadge.className = 'mt-4 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800';
+        loginBadge.innerHTML = '<span class="h-2 w-2 rounded-full bg-amber-500"></span>Mode Demo Aktif';
+      } else {
+        navDot.className = 'h-2 w-2 rounded-full bg-emerald-500';
+        statusBox.className = 'mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800';
+        statusBox.innerHTML = 'Status saat ini: <strong>URL Tersimpan</strong> (siap dihubungkan ke Google Apps Script).';
+        loginBadge.className = 'mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800';
+        loginBadge.innerHTML = '<span class="h-2 w-2 rounded-full bg-emerald-500"></span>Terhubung ke Apps Script';
+      }
+    }
+
+    function renderModules() {
+      const grid = document.getElementById('modules-grid');
+      grid.innerHTML = MODULES_DATA.map((m, idx) => `
+        <button type="button" data-module-idx="${idx}" class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700">${m.num}</span>
+              <span class="text-xs font-semibold text-slate-400 transition group-hover:text-indigo-600">Detail &rarr;</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-slate-900">${m.title}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-600">${m.desc}</p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">
+            ${m.tables.map(t => `<span class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[10px] font-medium text-slate-700">${t}</span>`).join('')}
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('[data-module-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = MODULES_DATA[Number(btn.dataset.moduleIdx)];
+          document.getElementById('mod-modal-num').textContent = item.num;
+          document.getElementById('mod-modal-title').textContent = item.title;
+          document.getElementById('mod-modal-desc').textContent = item.desc;
+          document.getElementById('mod-modal-detail').textContent = item.detail;
+          document.getElementById('mod-modal-tables').innerHTML = item.tables
+            .map(t => `<span class="rounded-md border border-indigo-200 bg-indigo-50 px-2 py-1 font-mono text-[11px] font-semibold text-indigo-700">${t}</span>`)
+            .join('');
+          openModal('modal-module');
+        });
+      });
+    }
+
+    function renderBadge(allowed) {
+      return allowed
+        ? '<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700" title="Diizinkan">&#10003;</span>'
+        : '<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-slate-400" title="Tidak diizinkan">&minus;</span>';
+    }
+
+    function renderRBAC(roleKey) {
+      const data = RBAC_MATRIX[roleKey];
+      document.getElementById('rbac-tbody').innerHTML = data.rows.map(r => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="px-4 py-3 font-mono text-xs font-semibold text-slate-800">${r.mod}</td>
+          <td class="px-3 py-3 text-center">${renderBadge(r.read)}</td>
+          <td class="px-3 py-3 text-center">${renderBadge(r.write)}</td>
+          <td class="px-3 py-3 text-center">${renderBadge(r.approve)}</td>
+        </tr>
+      `).join('');
+      document.getElementById('rbac-note').textContent = data.note;
+
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        const active = btn.dataset.role === roleKey;
+        btn.className = active
+          ? 'role-btn rounded-lg bg-slate-900 px-2.5 py-2 text-[11px] font-bold text-white transition sm:text-xs shadow-sm'
+          : 'role-btn rounded-lg px-2.5 py-2 text-[11px] font-bold text-slate-600 transition hover:text-slate-900 sm:text-xs';
+      });
+    }
+
+    function renderPayslip(code) {
+      const slip = PAYSLIPS_DATA[code];
+      const container = document.getElementById('payslip-card');
+      container.classList.remove('fade-panel');
+      void container.offsetWidth;
+      container.classList.add('fade-panel');
+
+      container.innerHTML = `
+        <div class="rounded-2xl border border-slate-100 bg-slate-50/80 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-3">
+            <div>
+              <p class="text-sm font-extrabold text-slate-900">${slip.name}</p>
+              <p class="text-xs text-slate-500">${slip.role} &bull; <span class="font-mono">${slip.code}</span></p>
+            </div>
+            <span class="rounded-lg bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-700">PAID</span>
+          </div>
+
+          <div class="mt-3.5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">EARNING</p>
+              <ul class="mt-2 space-y-1.5 text-xs">
+                ${slip.earnings.map(e => `
+                  <li class="flex items-center justify-between gap-2 text-slate-700">
+                    <span>${e.label}</span>
+                    <span class="font-mono font-semibold text-slate-900">${formatRupiah(e.amount)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+              <div class="mt-2.5 flex items-center justify-between border-t border-slate-200 pt-2 text-xs font-bold text-slate-900">
+                <span>Total Gross</span>
+                <span class="font-mono">${formatRupiah(slip.gross)}</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-rose-700">DEDUCTION</p>
+              <ul class="mt-2 space-y-1.5 text-xs">
+                ${slip.deductions.map(d => `
+                  <li class="flex items-center justify-between gap-2 text-slate-700">
+                    <span>${d.label}</span>
+                    <span class="font-mono font-semibold text-slate-900">${formatRupiah(d.amount)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+              <div class="mt-2.5 flex items-center justify-between border-t border-slate-200 pt-2 text-xs font-bold text-rose-700">
+                <span>Total Potongan</span>
+                <span class="font-mono">${formatRupiah(slip.totalDeduction)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between rounded-xl bg-slate-900 px-4 py-3 text-white">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Net Pay (Take Home)</span>
+            <span class="font-mono text-lg font-extrabold text-emerald-400">${formatRupiah(slip.netPay)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFAQ() {
+      const list = document.getElementById('faq-list');
+      list.innerHTML = FAQ_DATA.map((item, idx) => `
+        <div class="accordion-item rounded-2xl border border-slate-200 bg-white" data-open="${idx === 0 ? 'true' : 'false'}">
+          <button type="button" class="accordion-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left">
+            <span class="text-sm font-bold text-slate-900">${item.q}</span>
+            <svg class="accordion-icon h-5 w-5 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="px-5 pb-4 text-sm leading-relaxed text-slate-600">${item.a}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('.accordion-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.accordion-item');
+          const isOpen = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', isOpen ? 'false' : 'true');
+        });
+      });
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    /**
+     * 4. INISIALISASI EVENT LISTENERS
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      updateConnectionIndicators();
+      renderModules();
+      renderRBAC('SUPER_ADMIN');
+      renderPayslip('PITM-001');
+      renderFAQ();
+
+      // Pre-fill URL tersimpan jika ada
+      document.getElementById('input-api-url').value = APP_CONFIG.APPS_SCRIPT_URL;
+
+      // Mobile menu toggle
+      const mobileMenu = document.getElementById('mobile-menu');
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Mockup dashboard tabs
+      document.querySelectorAll('.mockup-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.mockupTab;
+          document.querySelectorAll('.mockup-tab').forEach(t => {
+            const active = t.dataset.mockupTab === target;
+            t.className = active
+              ? 'mockup-tab flex-1 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-slate-900 shadow-sm transition'
+              : 'mockup-tab flex-1 rounded-lg px-3 py-2 text-xs font-semibold text-slate-500 transition hover:text-slate-900';
+          });
+          document.querySelectorAll('.mockup-panel').forEach(panel => {
+            panel.classList.toggle('hidden', panel.id !== `mockup-${target}`);
+          });
+        });
+      });
+
+      // RBAC role buttons
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderRBAC(btn.dataset.role));
+      });
+
+      // Payslip dropdown
+      document.getElementById('payslip-select').addEventListener('change', (e) => {
+        renderPayslip(e.target.value);
+      });
+
+      // Modal Triggers
+      ['btn-open-api', 'btn-mobile-api', 'btn-cta-api'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          openModal('modal-api');
+        });
+      });
+      ['btn-open-login', 'btn-mobile-login', 'btn-hero-login', 'btn-cta-login'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          openModal('modal-login');
+        });
+      });
+
+      // Close buttons & backdrop click
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      ['modal-module', 'modal-api', 'modal-login'].forEach(id => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) closeModal(id);
+        });
+      });
+
+      // Form Koneksi API
+      document.getElementById('form-api').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const url = document.getElementById('input-api-url').value.trim();
+        if (url && !url.startsWith('https://script.google.com/')) {
+          showToast('Format URL Kurang Tepat', 'Pastikan menggunakan URL deployment https://script.google.com/.../exec', 'warning');
+          return;
+        }
+        APP_CONFIG.APPS_SCRIPT_URL = url;
+        APP_CONFIG.DEMO_MODE = !url;
+        if (url) {
+          localStorage.setItem(STORAGE_KEY_URL, url);
+          showToast('Koneksi Disimpan', 'URL Web App Apps Script disimpan di localStorage browser.');
+        } else {
+          localStorage.removeItem(STORAGE_KEY_URL);
+          showToast('Mode Demo Aktif', 'URL dikosongkan, aplikasi kembali ke Mode Demo.', 'warning');
+        }
+        updateConnectionIndicators();
+        closeModal('modal-api');
+      });
+
+      document.getElementById('btn-reset-api').addEventListener('click', () => {
+        document.getElementById('input-api-url').value = '';
+        APP_CONFIG.APPS_SCRIPT_URL = '';
+        APP_CONFIG.DEMO_MODE = true;
+        localStorage.removeItem(STORAGE_KEY_URL);
+        updateConnectionIndicators();
+        showToast('Direset ke Mode Demo', 'Konfigurasi URL lokal telah dihapus.', 'warning');
+      });
+
+      document.getElementById('btn-test-api').addEventListener('click', async () => {
+        const url = document.getElementById('input-api-url').value.trim();
+        if (!url) {
+          showToast('Mode Demo', 'Masukkan URL Web App terlebih dahulu untuk menguji koneksi langsung.', 'warning');
+          return;
+        }
+        try {
+          const prevUrl = APP_CONFIG.APPS_SCRIPT_URL;
+          const prevDemo = APP_CONFIG.DEMO_MODE;
+          APP_CONFIG.APPS_SCRIPT_URL = url;
+          APP_CONFIG.DEMO_MODE = false;
+          const res = await apiRequest('ping');
+          showToast('Ping Berhasil', res.message || 'Endpoint Apps Script merespons.');
+          APP_CONFIG.APPS_SCRIPT_URL = prevUrl;
+          APP_CONFIG.DEMO_MODE = prevDemo;
+        } catch (err) {
+          showToast('Gagal Terhubung', err.message, 'error');
+        }
+      });
+
+      // Form Login (Demo / Live via apiRequest)
+      document.getElementById('form-login').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        try {
+          const res = await apiRequest('login', { email, password });
+          closeModal('modal-login');
+          if (res.demo) {
+            showToast('Login Demo Berhasil', `Simulasi sesi aktif untuk ${email} (belum terhubung ke server produksi).`, 'warning');
+          } else {
+            showToast('Autentikasi Terkirim', res.message || `Permintaan login untuk ${email} diproses oleh Apps Script.`);
+          }
+        } catch (err) {
+          showToast('Gagal Masuk', err.message, 'error');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+```
