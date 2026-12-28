@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#151d37">
+  <title>Ruang Kerja · HR-One Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com" defer></script>
+  <link rel="stylesheet" href="app.css">
+  <script src="hris-core.js" defer></script>
+  <script src="api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="antialiased">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m6 14V5m5 14V9M9 12h6"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M15 3.2a4 4 0 0 1 0 7.6"/><circle cx="9" cy="7" r="4"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 5h2m3 0h2m-7 3h2"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21h16M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M10 7h4m-4 4h4m-4 4h4m-4 6v-2h4v2"/></symbol>
+    <symbol id="i-department" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="5" rx="1"/><rect x="2" y="16" width="7" height="5" rx="1"/><rect x="15" y="16" width="7" height="5" rx="1"/><path d="M12 8v4m-6.5 4v-4h13v4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M21 10h-5a2 2 0 0 0 0 4h5"/></symbol>
+    <symbol id="i-document" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H5V5a2 2 0 0 1 2-2Zm7 0v5h5M9 12h6m-6 4h6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M10 3h4l.6 2.4 2 .9 2.1-1.2 2.2 3.8-1.8 1.7v2.8l1.8 1.7-2.2 3.8-2.1-1.2-2 .9L14 21h-4l-.6-2.4-2-.9-2.1 1.2-2.2-3.8 1.8-1.7v-2.8L3.1 8.9l2.2-3.8 2.1 1.2 2-.9Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M12 4H5v16h7m-2-8h11m-4-4 4 4-4 4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  </svg>
+
+  <div id="login-view" class="login-view" hidden>
+    <div class="login-brand">
+      <a class="brand" href="index.html"><span class="brand-mark"><svg><use href="#i-brand"/></svg></span>
+        <span>HR-One <b>Pro</b></span></a>
+      <div class="login-intro">
+        <h1>Satu ruang kerja untuk tim HR.</h1>
+        <p>Kelola data karyawan, pantau kontrak, dan proses pengajuan cuti.</p>
+        <ul class="login-features">
+          <li><svg><use href="#i-dashboard"/></svg> Ringkasan HR</li>
+          <li><svg><use href="#i-people"/></svg> Direktori karyawan</li>
+          <li><svg><use href="#i-calendar"/></svg> Cuti &amp; izin</li>
+        </ul>
+      </div>
+      <a class="return-link" href="index.html"><svg><use href="#i-back"/></svg> Kembali ke beranda</a>
+    </div>
+    <main class="login-main">
+      <div class="login-card">
+        <div class="login-kicker"><span class="mode-badge" data-mode aria-live="polite">Mode Demo</span></div>
+        <h2>Masuk ke HR-One Pro</h2>
+        <p id="login-description" class="muted">Pilih peran untuk mencoba ruang kerja dengan data fiktif.</p>
+        <p id="login-error" class="message error" role="alert" hidden></p>
+        <div id="demo-roles" class="role-options" aria-label="Peran demo">
+          <button type="button" data-role="SUPER_ADMIN"><span class="role-icon"><svg><use href="#i-shield"/></svg></span><span><strong>Super Admin</strong><small>Akses semua data dan persetujuan</small></span><svg class="role-arrow"><use href="#i-arrow"/></svg></button>
+          <button type="button" data-role="HR_ADMIN"><span class="role-icon"><svg><use href="#i-people"/></svg></span><span><strong>Admin HR</strong><small>Kelola karyawan dan proses cuti</small></span><svg class="role-arrow"><use href="#i-arrow"/></svg></button>
+          <button type="button" data-role="EMPLOYEE"><span class="role-icon"><svg><use href="#i-person"/></svg></span><span><strong>Karyawan</strong><small>Lihat kuota dan ajukan cuti sendiri</small></span><svg class="role-arrow"><use href="#i-arrow"/></svg></button>
+        </div>
+        <form id="live-login" class="stack" hidden>
+          <label>Email perusahaan<input type="email" name="email" autocomplete="username" required></label>
+          <label>Kata sandi<input type="password" name="password" autocomplete="current-password" required></label>
+          <button class="btn primary" type="submit">Masuk</button>
+        </form>
+        <button type="button" class="text-button login-settings" data-settings><svg><use href="#i-settings"/></svg> Pengaturan API</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="workspace" class="workspace" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Menu ruang kerja">
+      <a class="brand" href="index.html"><span class="brand-mark"><svg><use href="#i-brand"/></svg></span><span>HR-One <b>Pro</b><small>Ruang kerja HR</small></span></a>
+      <nav class="navigation" aria-label="Navigasi utama">
+        <a href="#dashboard" data-page="dashboard"><svg><use href="#i-dashboard"/></svg> Dashboard</a>
+        <a href="#karyawan" data-page="karyawan"><svg><use href="#i-people"/></svg> Direktori Karyawan</a>
+        <a href="#cuti" data-page="cuti"><svg><use href="#i-calendar"/></svg> Cuti &amp; Izin</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" data-settings><svg><use href="#i-settings"/></svg> Pengaturan API</button>
+        <button type="button" id="logout"><svg><use href="#i-logout"/></svg> Keluar</button>
+        <div class="profile"><span class="avatar" id="avatar"></span><div><strong id="account-name"></strong><small id="account-role"></small></div></div>
+      </div>
+    </aside>
+    <button type="button" class="drawer-overlay" id="drawer-overlay" aria-label="Tutup navigasi" hidden></button>
+
+    <div class="workspace-body">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-button" type="button" id="open-menu" aria-controls="sidebar" aria-expanded="false" aria-label="Buka navigasi"><svg><use href="#i-menu"/></svg></button>
+          <span id="breadcrumb">Dashboard</span>
+        </div>
+        <button class="mode-badge" type="button" data-mode data-settings aria-live="polite">Mode Demo</button>
+      </header>
+      <main id="main" class="content" aria-busy="false">
+        <div id="notice" class="message" aria-live="polite" hidden></div>
+        <section id="page-dashboard" data-screen="dashboard">
+          <div class="welcome">
+            <div><p id="today"></p><h1 tabindex="-1" id="welcome-title">Dashboard</h1><p>Ringkasan aktivitas dan prioritas HR Anda.</p></div>
+            <div class="hero-icon" aria-hidden="true"><svg><use href="#i-dashboard"/></svg></div>
+          </div>
+          <div id="kpis" class="kpi-grid"></div>
+          <div class="dashboard-panels">
+            <article class="panel" id="dashboard-leave">
+              <header class="panel-head"><div><h2>Pengajuan cuti pending</h2><p>Pengajuan yang menunggu keputusan</p></div>
+                <a class="text-button" href="#cuti">Lihat cuti <svg><use href="#i-arrow"/></svg></a></header>
+              <div id="pending-leaves"></div>
+            </article>
+            <article class="panel" id="dashboard-contracts">
+              <header class="panel-head"><div><h2>Kontrak PKWT</h2><p>Berakhir dalam 30 hari ke depan</p></div>
+                <span class="panel-icon amber"><svg><use href="#i-document"/></svg></span></header>
+              <div id="expiring-contracts"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="page-karyawan" data-screen="karyawan" hidden>
+          <header class="page-head"><div><h1 tabindex="-1">Direktori Karyawan</h1><p>Cari karyawan dan lihat penempatan mereka.</p></div>
+            <button type="button" class="btn primary" id="new-employee"><svg><use href="#i-plus"/></svg> Tambah Karyawan</button></header>
+          <article class="panel">
+            <div class="filters">
+              <label class="search"><span>Cari karyawan</span><span class="search-field"><svg><use href="#i-search"/></svg><input id="employee-search" type="search" placeholder="Nama atau kode karyawan"></span></label>
+              <label>Cabang<select id="branch-filter"></select></label>
+              <label>Divisi<select id="department-filter"></select></label>
+            </div>
+            <div id="employee-list"></div>
+            <p id="employee-count" class="table-count" aria-live="polite"></p>
+          </article>
+        </section>
+
+        <section id="page-cuti" data-screen="cuti" hidden>
+          <header class="page-head"><div><h1 tabindex="-1">Cuti &amp; Izin</h1><p>Lihat saldo dan pantau status pengajuan cuti.</p></div>
+            <button type="button" class="btn primary" id="new-leave"><svg><use href="#i-plus"/></svg> Ajukan Cuti</button></header>
+          <article class="panel leave-balances">
+            <header class="panel-head"><div><h2>Saldo cuti</h2><p>Kuota sesuai tahun dan jenis cuti</p></div>
+              <span class="panel-icon indigo"><svg><use href="#i-calendar"/></svg></span></header>
+            <div id="balance-list"></div>
+          </article>
+          <article class="panel">
+            <header class="panel-head"><div><h2>Daftar pengajuan</h2><p>Riwayat persetujuan, penolakan, dan pengajuan baru</p></div>
+              <label class="status-filter">Status<select id="leave-filter">
+                <option value="">Semua status</option><option value="PENDING">Menunggu</option><option value="APPROVED">Disetujui</option>
+                <option value="REJECTED">Ditolak</option><option value="CANCELLED">Dibatalkan</option>
+              </select></label>
+            </header>
+            <div id="leave-list"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form" class="dialog-content">
+      <header class="dialog-head"><div><h2 id="settings-title">Pengaturan API</h2><p>Hubungkan deployment Google Apps Script untuk memakai data live.</p></div>
+        <button type="button" data-close class="icon-button" aria-label="Tutup"><svg><use href="#i-close"/></svg></button></header>
+      <label>URL Web App Apps Script<input type="url" name="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+      <p class="muted field-note">URL disimpan di browser ini. Kosongkan URL untuk kembali ke Mode Demo.</p>
+      <p class="message" data-feedback aria-live="polite" hidden></p>
+      <div class="dialog-actions"><button class="btn secondary" type="button" id="test-api">Uji Koneksi</button><button class="btn primary" type="submit">Simpan</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="employee-dialog" aria-labelledby="employee-title">
+    <form id="employee-form" class="dialog-content">
+      <header class="dialog-head"><div><h2 id="employee-title">Tambah Karyawan</h2><p>Isi data dasar dan penempatan karyawan.</p></div>
+        <button type="button" data-close class="icon-button" aria-label="Tutup"><svg><use href="#i-close"/></svg></button></header>
+      <div class="form-grid">
+        <label class="full">Nama lengkap<input name="full_name" maxlength="150" required></label>
+        <label>Kode karyawan<input name="employee_code" maxlength="40" required></label>
+        <label>Perusahaan<select name="company_id" required></select></label>
+        <label>Tanggal bergabung<input type="date" name="join_date" required></label>
+        <label>Status kerja<select name="employment_status">
+          <option value="ACTIVE">Aktif</option><option value="PROBATION">Masa percobaan</option>
+          <option value="RESIGNED">Mengundurkan diri</option><option value="TERMINATED">Diberhentikan</option>
+        </select></label>
+        <label>Cabang<select name="branch_id"></select></label>
+        <label>Divisi<select name="department_id"></select></label>
+        <label class="full">Jabatan<select name="position_id"></select></label>
+      </div>
+      <p class="muted field-note">Penempatan opsional. Jika diisi, pilih cabang, divisi, dan jabatan.</p>
+      <p class="message" data-feedback role="alert" hidden></p>
+      <div class="dialog-actions"><button class="btn secondary" type="button" data-close>Batal</button><button class="btn primary" type="submit">Simpan Karyawan</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="leave-dialog" aria-labelledby="leave-title">
+    <form id="leave-form" class="dialog-content">
+      <header class="dialog-head"><div><h2 id="leave-title">Ajukan Cuti</h2><p>Hari cuti dihitung berdasarkan hari kalender.</p></div>
+        <button type="button" data-close class="icon-button" aria-label="Tutup"><svg><use href="#i-close"/></svg></button></header>
+      <div class="form-grid">
+        <label class="full" id="leave-employee-label">Karyawan<select name="employee_id"></select></label>
+        <label class="full">Jenis cuti<select name="leave_type_id" required></select></label>
+        <label>Tanggal mulai<input type="date" name="start_date" required></label>
+        <label>Tanggal selesai<input type="date" name="end_date" required></label>
+        <label class="full">Alasan<textarea name="reason" rows="3" maxlength="600" required></textarea></label>
+        <label class="full" id="attachment-label"><span id="attachment-title">Tautan lampiran</span><input type="url" name="attachment_url" maxlength="1000" placeholder="https://…"></label>
+      </div>
+      <p class="message" data-feedback role="alert" hidden></p>
+      <div class="dialog-actions"><button class="btn secondary" type="button" data-close>Batal</button><button class="btn primary" type="submit">Kirim Pengajuan</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="decision-dialog" aria-labelledby="decision-title">
+    <form id="decision-form" class="dialog-content">
+      <header class="dialog-head"><div><h2 id="decision-title"></h2><p id="decision-context"></p></div>
+        <button type="button" data-close class="icon-button" aria-label="Tutup"><svg><use href="#i-close"/></svg></button></header>
+      <p class="message" data-feedback role="alert" hidden></p>
+      <div class="dialog-actions"><button class="btn secondary" type="button" data-close>Batal</button><button class="btn primary" id="confirm-decision" type="submit"></button></div>
+    </form>
+  </dialog>
+  <noscript>Aktifkan JavaScript untuk membuka HR-One Pro.</noscript>
+</body>
+</html>

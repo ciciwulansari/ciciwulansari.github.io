@@ -126,9 +126,9 @@
           <span id="nav-status-dot" class="h-2 w-2 rounded-full bg-amber-400"></span>
           Koneksi API
         </button>
-        <button id="btn-open-login" type="button" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-900 transition hover:bg-slate-50">
+        <a id="btn-open-login" href="app.html" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-900 transition hover:bg-slate-50">
           Masuk
-        </button>
+        </a>
         <a href="#simulasi" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700">
           Coba Demo
         </a>
@@ -155,9 +155,9 @@
         <button id="btn-mobile-api" type="button" class="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700">
           Koneksi API
         </button>
-        <button id="btn-mobile-login" type="button" class="rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white">
+        <a id="btn-mobile-login" href="app.html" class="rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white">
           Masuk
-        </button>
+        </a>
       </div>
     </div>
   </header>
@@ -182,12 +182,12 @@
           </p>
 
           <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <button id="btn-hero-login" type="button" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800">
+            <a id="btn-hero-login" href="app.html" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800">
               Masuk ke Aplikasi
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
-            </button>
+            </a>
             <a href="#modul" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50">
               Jelajahi Modul
             </a>
@@ -598,15 +598,15 @@
             Rapikan Operasional HR &amp; Payroll Anda Mulai Hari Ini.
           </h2>
           <p class="mx-auto mt-3 max-w-xl text-sm text-slate-300 sm:text-base">
-            Hubungkan file <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-indigo-200">index.html</code> ini ke URL Web App Google Apps Script Anda untuk mulai menguji alur data nyata.
+            Hubungkan file <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-indigo-200">app.html</code> ke URL Web App Google Apps Script Anda untuk mulai menguji alur data nyata.
           </p>
           <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <button id="btn-cta-api" type="button" class="rounded-2xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-indigo-500">
               Buka Pengaturan Koneksi
             </button>
-            <button id="btn-cta-login" type="button" class="rounded-2xl border border-slate-700 bg-slate-800 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-slate-700">
+            <a id="btn-cta-login" href="app.html" class="rounded-2xl border border-slate-700 bg-slate-800 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-slate-700">
               Masuk ke Aplikasi
-            </button>
+            </a>
           </div>
         </div>
       </div>
@@ -698,84 +698,10 @@
     </div>
   </div>
 
-  <!-- Modal: Masuk (Login) -->
-  <div id="modal-login" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-    <div class="fade-panel w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <h3 class="text-lg font-extrabold text-slate-900">Masuk ke HR-One Pro</h3>
-          <p class="mt-0.5 text-xs text-slate-500">Gunakan akun demo atau hubungkan ke backend Apps Script Anda.</p>
-        </div>
-        <button type="button" data-close-modal="modal-login" class="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Tutup">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round"></path></svg>
-        </button>
-      </div>
-
-      <div id="login-mode-badge" class="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800">
-        <span class="h-2 w-2 rounded-full bg-amber-500"></span>
-        Mode Demo Aktif
-      </div>
-
-      <form id="form-login" class="mt-4 space-y-3.5">
-        <div>
-          <label for="login-email" class="block text-xs font-semibold text-slate-700">Email Perusahaan</label>
-          <input id="login-email" type="email" required value="hr.demo@nusantarajaya.co.id" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none" />
-        </div>
-        <div>
-          <label for="login-password" class="block text-xs font-semibold text-slate-700">Kata Sandi</label>
-          <input id="login-password" type="password" required value="demo1234" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none" />
-        </div>
-        <button type="submit" class="mt-2 w-full rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700">
-          Masuk Sekarang
-        </button>
-      </form>
-      <p class="mt-3 text-center text-[11px] text-slate-400">
-        Pada mode demo, proses masuk disimulasikan secara lokal di browser.
-      </p>
-    </div>
-  </div>
-
   <!-- JavaScript Terstruktur -->
+  <script src="hris-core.js"></script>
+  <script src="api.js"></script>
   <script>
-    /**
-     * 1. KONFIGURASI UTAMA & HELPER API (CORS-SAFE UNTUK APPS SCRIPT)
-     */
-    const STORAGE_KEY_URL = 'hr_one_pro_apps_script_url';
-    const savedUrl = localStorage.getItem(STORAGE_KEY_URL) || '';
-
-    const APP_CONFIG = {
-      APPS_SCRIPT_URL: savedUrl,
-      DEMO_MODE: !savedUrl
-    };
-
-    /**
-     * Helper fetch POST ke Google Apps Script menggunakan Content-Type: text/plain;charset=utf-8
-     * agar tidak memicu error CORS OPTIONS preflight.
-     */
-    async function apiRequest(action, payload = {}) {
-      if (APP_CONFIG.DEMO_MODE || !APP_CONFIG.APPS_SCRIPT_URL) {
-        return {
-          ok: true,
-          demo: true,
-          action,
-          message: 'Respons simulasi Mode Demo (belum terhubung ke Web App Apps Script).'
-        };
-      }
-
-      const response = await fetch(APP_CONFIG.APPS_SCRIPT_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8'
-        },
-        body: JSON.stringify({ action, payload, timestamp: new Date().toISOString() })
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: Gagal menghubungi Apps Script.`);
-      }
-      return await response.json();
-    }
-
     /**
      * Utility: Format Rupiah & Toast Notification
      */
@@ -942,20 +868,15 @@
     function updateConnectionIndicators() {
       const navDot = document.getElementById('nav-status-dot');
       const statusBox = document.getElementById('api-status-box');
-      const loginBadge = document.getElementById('login-mode-badge');
 
-      if (APP_CONFIG.DEMO_MODE) {
+      if (!HRISApi.endpoint()) {
         navDot.className = 'h-2 w-2 rounded-full bg-amber-400';
         statusBox.className = 'mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-800';
         statusBox.innerHTML = 'Status saat ini: <strong>Mode Demo</strong> (belum terhubung ke URL Apps Script).';
-        loginBadge.className = 'mt-4 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800';
-        loginBadge.innerHTML = '<span class="h-2 w-2 rounded-full bg-amber-500"></span>Mode Demo Aktif';
       } else {
         navDot.className = 'h-2 w-2 rounded-full bg-emerald-500';
         statusBox.className = 'mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800';
         statusBox.innerHTML = 'Status saat ini: <strong>URL Tersimpan</strong> (siap dihubungkan ke Google Apps Script).';
-        loginBadge.className = 'mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800';
-        loginBadge.innerHTML = '<span class="h-2 w-2 rounded-full bg-emerald-500"></span>Terhubung ke Apps Script';
       }
     }
 
@@ -1129,7 +1050,7 @@
       renderFAQ();
 
       // Pre-fill URL tersimpan jika ada
-      document.getElementById('input-api-url').value = APP_CONFIG.APPS_SCRIPT_URL;
+      document.getElementById('input-api-url').value = HRISApi.endpoint();
 
       // Mobile menu toggle
       const mobileMenu = document.getElementById('mobile-menu');
@@ -1173,89 +1094,45 @@
           openModal('modal-api');
         });
       });
-      ['btn-open-login', 'btn-mobile-login', 'btn-hero-login', 'btn-cta-login'].forEach(id => {
-        document.getElementById(id).addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          openModal('modal-login');
-        });
-      });
 
       // Close buttons & backdrop click
       document.querySelectorAll('[data-close-modal]').forEach(btn => {
         btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
       });
-      ['modal-module', 'modal-api', 'modal-login'].forEach(id => {
+      ['modal-module', 'modal-api'].forEach(id => {
         document.getElementById(id).addEventListener('click', (e) => {
           if (e.target.id === id) closeModal(id);
         });
       });
 
       // Form Koneksi API
-      document.getElementById('form-api').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const url = document.getElementById('input-api-url').value.trim();
-        if (url && !url.startsWith('https://script.google.com/')) {
-          showToast('Format URL Kurang Tepat', 'Pastikan menggunakan URL deployment https://script.google.com/.../exec', 'warning');
-          return;
+      document.getElementById('form-api').addEventListener('submit', (event) => {
+        event.preventDefault();
+        try {
+          const url = HRISApi.saveEndpoint(document.getElementById('input-api-url').value);
+          const message = url ? 'URL Web App disimpan di browser.' : 'Ruang kerja menggunakan data demo.';
+          showToast(url ? 'Koneksi Disimpan' : 'Mode Demo Aktif', message);
+          updateConnectionIndicators();
+          closeModal('modal-api');
+        } catch (error) {
+          showToast('Format URL Kurang Tepat', error.message, 'warning');
         }
-        APP_CONFIG.APPS_SCRIPT_URL = url;
-        APP_CONFIG.DEMO_MODE = !url;
-        if (url) {
-          localStorage.setItem(STORAGE_KEY_URL, url);
-          showToast('Koneksi Disimpan', 'URL Web App Apps Script disimpan di localStorage browser.');
-        } else {
-          localStorage.removeItem(STORAGE_KEY_URL);
-          showToast('Mode Demo Aktif', 'URL dikosongkan, aplikasi kembali ke Mode Demo.', 'warning');
-        }
-        updateConnectionIndicators();
-        closeModal('modal-api');
       });
 
       document.getElementById('btn-reset-api').addEventListener('click', () => {
         document.getElementById('input-api-url').value = '';
-        APP_CONFIG.APPS_SCRIPT_URL = '';
-        APP_CONFIG.DEMO_MODE = true;
-        localStorage.removeItem(STORAGE_KEY_URL);
+        HRISApi.saveEndpoint('');
         updateConnectionIndicators();
-        showToast('Direset ke Mode Demo', 'Konfigurasi URL lokal telah dihapus.', 'warning');
+        showToast('Mode Demo Aktif', 'Konfigurasi URL lokal telah dihapus.', 'warning');
       });
 
       document.getElementById('btn-test-api').addEventListener('click', async () => {
-        const url = document.getElementById('input-api-url').value.trim();
-        if (!url) {
-          showToast('Mode Demo', 'Masukkan URL Web App terlebih dahulu untuk menguji koneksi langsung.', 'warning');
-          return;
-        }
+        const url = document.getElementById('input-api-url').value;
         try {
-          const prevUrl = APP_CONFIG.APPS_SCRIPT_URL;
-          const prevDemo = APP_CONFIG.DEMO_MODE;
-          APP_CONFIG.APPS_SCRIPT_URL = url;
-          APP_CONFIG.DEMO_MODE = false;
-          const res = await apiRequest('ping');
-          showToast('Ping Berhasil', res.message || 'Endpoint Apps Script merespons.');
-          APP_CONFIG.APPS_SCRIPT_URL = prevUrl;
-          APP_CONFIG.DEMO_MODE = prevDemo;
-        } catch (err) {
-          showToast('Gagal Terhubung', err.message, 'error');
-        }
-      });
-
-      // Form Login (Demo / Live via apiRequest)
-      document.getElementById('form-login').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const email = document.getElementById('login-email').value.trim();
-        const password = document.getElementById('login-password').value;
-
-        try {
-          const res = await apiRequest('login', { email, password });
-          closeModal('modal-login');
-          if (res.demo) {
-            showToast('Login Demo Berhasil', `Simulasi sesi aktif untuk ${email} (belum terhubung ke server produksi).`, 'warning');
-          } else {
-            showToast('Autentikasi Terkirim', res.message || `Permintaan login untuk ${email} diproses oleh Apps Script.`);
-          }
-        } catch (err) {
-          showToast('Gagal Masuk', err.message, 'error');
+          await HRISApi.ping(url);
+          showToast('Ping Berhasil', 'Endpoint Apps Script merespons.');
+        } catch (error) {
+          showToast('Gagal Terhubung', error.message, 'error');
         }
       });
     });
